@@ -5,7 +5,7 @@ import Navbar from './Navbar'
 
 function Feed() {
   return (
-    <div className='relative'>
+    <div className='relative min-h-screen bg-black  '>
         <div className='h-25'>
             <Stories></Stories>
         </div>

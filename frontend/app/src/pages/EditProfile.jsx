@@ -1,20 +1,29 @@
 import axios from 'axios'
 import React, { useRef, useState } from 'react'
 import toast from 'react-hot-toast'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
+import { setProfile, setUserdata } from '../redux/userSlice'
+import { ClipLoader } from 'react-spinners'
 
 function EditProfile() {
+    const [loading, setLoading]= useState(false)
     const imgInput = useRef()
     const navigate= useNavigate()
     const {userData}= useSelector((state)=>{
         return state.user 
     })
+     const [frontendImage , setfrontendimgage]= useState(userData.photo.url ||  dp)
+     const [backendImage, setbackendImage]= useState()
     const [form, setform]= useState({
         name:"",
-        email:"",
+        userName:"",
 
     })
+    const {profile} = useSelector((state)=>{
+        return state.user
+    })
+    const dispatch= useDispatch()
     const handleForm= (e)=>{
         setform((prev)=>{
             return {
@@ -24,13 +33,25 @@ function EditProfile() {
         })
 
     }
-    const handleSubmit= async()=>{
+
+    const handleSubmit= async(e)=>{
+        e.preventDefault()
+        setLoading(true)
+        const formData= new FormData()
+         formData.append("name", form.name)
+        formData.append("userName" ,form.userName)
+         formData.append("photo", backendImage)
+         
        try{
-         const res = await axios.put("http://localhost:8000/api/user/update",{
-            name:form.name,
-            email:form.email
-        })
+         const res = await axios.put("http://localhost:8000/api/user/update",formData, {
+            withCredentials:true,
+            headers: { "Content-Type": "multipart/form-data" },
+         })
+         
         if(res.data.success){
+            setLoading(false)
+            dispatch(setProfile(res.data.profile))
+            dispatch(setUserdata(res.data.profile))
             navigate("/")
             toast(res.data.msg)
             
@@ -40,6 +61,13 @@ function EditProfile() {
         toast(error.response.data.msg)
         navigate("/")
        }
+    }
+    const handleImage= (e)=>{
+       const file= e.target.files[0]
+       setbackendImage(file)
+
+       setfrontendimgage(URL.createObjectURL(file))
+       console.log(URL.createObjectURL(file))
     }
   return (
     <div className='bg-black text-white h-screen w-screen p-5'>
@@ -52,13 +80,21 @@ function EditProfile() {
             }>Back</button>
         </div>
         <form onSubmit={handleSubmit} className='flex flex-col items-center justify-center text-black gap-3  relative'>
-            <img src={userData.photo.url} className='size-50 rounded-full' alt="" onClick={()=>{
+            <img src={frontendImage} className='size-50 rounded-full' alt=""  ref={imgInput}/>
+            {
+                loading?(
+                        <ClipLoader className='text-yellow-400'></ClipLoader>
+                ):(
+                    <div  onClick={()=>{
                 imgInput.current.click()
-
-            }} />
-            <input type="file"  className=' hidden bg-white relative right-2 ' ref={imgInput}/>
+            }} className='text-white font-bold hover:cursor-pointer  '>
+                Clik here to change image 
+            </div >
+                )
+            }
+            <input type="file"  className=' hidden bg-white relative right-2 ' ref={imgInput} onChange={handleImage}/>
             <input type="text" className='bg-white rounded' placeholder='name' name='name' onChange={handleForm}/>
-            <input type="text" className='bg-white rounded' placeholder='email' name='email' onChange={handleForm}/>
+            <input type="text" className='bg-white rounded' placeholder='userName' name='userName' onChange={handleForm}/>
             <button className='bg-white w-[100px] rounded '>Edit Profile</button>
         </form>
 

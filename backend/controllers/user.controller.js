@@ -5,7 +5,7 @@ import cloudinary from "../config/Cloudinary.config.js";
 export const getCurrentUser = async (req, res) => {
   try {
     const id = req.id;
-    const searchUser = await User.findById(id);
+    const searchUser = await User.findById(id).populate("posts loops");
     if (!searchUser) {
       return res.status(400).json({
         msg: "no user found",

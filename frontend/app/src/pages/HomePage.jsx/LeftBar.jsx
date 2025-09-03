@@ -58,7 +58,7 @@ function LeftBar() {
         }
     }
   return (
-    <div className='h-screen flex flex-col '>
+    <div className='h-screen flex flex-col  '>
         <div className='flex justify-between'> 
             <img src={Logo} alt="" className='size-20' />
             <FaRegHeart className='text-white mt-5 size-8'></FaRegHeart>
@@ -86,7 +86,7 @@ function LeftBar() {
                   allUsers.map(
                         (users)=>{
                             return (
-                                   <div className='flex justify-between border-b mt-4 border-zinc-400  '>
+                                   <div className='flex justify-between border-b mt-4 border-zinc-400  ' key={users._id}>
                                     <div className='flex gap-3' >
                                         <img src={users.photo.url} alt="" className='size-10 rounded-full' />
 

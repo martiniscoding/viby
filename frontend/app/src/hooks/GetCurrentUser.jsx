@@ -10,9 +10,9 @@ useEffect(
         const fetchUser = async()=>{
             try{
                 const res = await axios.get("http://localhost:8000/api/user/current",
-                    {
-                        withCredentials:true
-                    }
+                   {
+                    withCredentials: true
+                   }
                 )
                 if(res.data.success){
                     dispatch(setUserdata(res.data.user))

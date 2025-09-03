@@ -69,7 +69,7 @@ function SignIn() {
 
 
   return (
-    <div className='sm:h-screen w-screen flex '>
+    <div className=' items-center justify-center h-screen w-screen md:flex bg-black'>
       
       <div className='bg-black w-1/2 flex items-center justify-center  text-white'>
         <div className='bg-white rounded-2xl text-black p-15 pr-10 pl-10  shadow-[0_0_50px_15px_#FF00FF80] relative'>
@@ -98,7 +98,7 @@ function SignIn() {
             </div>            </div>
             <div className='flex gap-1'>
             <p>Dont have an account yet?</p>
-            <Link to="/signup" className='font-myfont'>Signup</Link>
+            <Link to="/signup" className='font-myfont font-bold'>Signup</Link>
            </div>
            <Link to="/forgot-password">
              <div className='flex items-center justify-center font-bold'>forgot password?</div>
@@ -113,7 +113,7 @@ function SignIn() {
         </div>
 
       </div>
-      <div className=' w-1/2'>
+      <div className=' hidden lg:block w-1/2'>
        <img className='w-full h-full' src="https://static.vecteezy.com/system/resources/previews/003/651/643/non_2x/v-letter-logo-icon-for-business-and-company-vector.jpg" alt="" />
       </div>
 

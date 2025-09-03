@@ -1,5 +1,5 @@
 import axios from 'axios'
-import React, { useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import toast, { Toaster } from 'react-hot-toast'
 import { Link, useNavigate } from 'react-router-dom'
 import { IoIosEyeOff } from "react-icons/io";
@@ -7,6 +7,7 @@ import { FaEye } from "react-icons/fa";
 import { ClipLoader } from 'react-spinners';
 
 function SignUp() {
+
     const [loading, setLoading]= useState(false)
   const navigate = useNavigate()
   const [showPass, setShowPass]= useState(false)

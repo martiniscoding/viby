@@ -12,8 +12,13 @@ const postSchema= new mongoose.Schema({
         required: true
     },
     media:{
-        type:String,
-        required: true 
+        url:{
+            type:String,
+            required: true 
+        },
+        public_id:{
+        type:String
+       }
     },
     caption:{
         type: String
@@ -22,14 +27,21 @@ const postSchema= new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref:"User"
     }],
-    commments:[{
+    commments:[
+    {
+         author:{
         type: mongoose.Schema.Types.ObjectId,
         ref:"User"
-    }]
+    },
+    messagge:{
+        type: String
+    } 
+    }
+    ]
 
 
 },{timestamps:true})
 
-const Post = await mongoose.model("Post", postSchema)
+const Post =  mongoose.model("Post", postSchema)
 
 export default Post

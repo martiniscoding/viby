@@ -7,7 +7,12 @@ import cookieParser from 'cookie-parser'
 import authRouter from './routes/auth.routes.js'
 import { userRouter } from './routes/user.router.js'
 import fileUpload from 'express-fileupload'
-const app = express()
+import postRouter from './routes/post.routes.js'
+import loopRouter from './routes/loop.routes.js'
+import storyRouter from './routes/story.routes.js'
+import { messageRouter } from './routes/message,route.js'
+import { app, server } from './socket.js'
+
 app.use(express.json())
 
 
@@ -16,6 +21,7 @@ app.use(cors({
     credentials:true
     
 }))
+app.use(express.urlencoded({ extended: true }));
 
 app.use(fileUpload({
 
@@ -28,13 +34,16 @@ app.use(cookieParser())
 
 app.use("/api/auth", authRouter)
 app.use('/api/user', userRouter)
-
+app.use("/api/post" ,postRouter )
+app.use("/api/loop" ,loopRouter )
+app.use("/api/story", storyRouter)
+app.use("/api/message", messageRouter)
 
 
 
 
 const PORT= process.env.PORT
-app.listen(PORT, ()=>{
+server.listen(PORT, ()=>{
     ConnectToDatabase()
     console.log(`server started at ${PORT}`)
 })
